@@ -1,7 +1,8 @@
-## 2026-11-29 18:46 — pomysl
+## 2026-11-29 19:07 — Pomysł na projekt
 
-projekt
+minutnik z historią sesji
 
-## 2026-11-29 18:46 — Zakupy
+## 2026-11-29 19:07 — Zakupy
 
-mleko chleb
+mleko
+chleb

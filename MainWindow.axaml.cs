@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using notatnik.Models;
 using notatnik.Services;
 
@@ -10,6 +11,8 @@ namespace notatnik;
 
 public partial class MainWindow : Window
 {
+    private static readonly IBrush ErrorBrush = SolidColorBrush.Parse("#D13438");
+
     private readonly NoteStorageService _storageService;
     private readonly ObservableCollection<Note> _notes = [];
 
@@ -25,7 +28,22 @@ public partial class MainWindow : Window
         LoadNotesFromFile();
         NotesListBox.ItemsSource = _notes;
         UpdateEmptyState();
-        StatusTextBlock.Text = $"Plik notatek: {Path.GetFileName(_storageService.FilePath)}";
+        SetStatus($"Plik notatek: {Path.GetFileName(_storageService.FilePath)}");
+    }
+
+    private void SetStatus(string message, bool isError = false)
+    {
+        StatusTextBlock.Text = message;
+        if (isError)
+        {
+            StatusTextBlock.Foreground = ErrorBrush;
+            StatusTextBlock.Opacity = 1.0;
+        }
+        else
+        {
+            StatusTextBlock.ClearValue(TextBlock.ForegroundProperty);
+            StatusTextBlock.Opacity = 0.75;
+        }
     }
 
     private void LoadNotesFromFile()
@@ -51,7 +69,7 @@ public partial class MainWindow : Window
 
         if (string.IsNullOrWhiteSpace(title) && string.IsNullOrWhiteSpace(content))
         {
-            StatusTextBlock.Text = "Wpisz tytuł lub treść, aby zapisać notatkę.";
+            SetStatus("Błąd: wpisz tytuł lub treść, aby zapisać notatkę.", isError: true);
             return;
         }
 
@@ -90,7 +108,7 @@ public partial class MainWindow : Window
 
         _storageService.SaveNotes(_notes);
         UpdateEmptyState();
-        StatusTextBlock.Text = $"Zapisano „{title}” do pliku ({DateTime.Now:HH:mm:ss}).";
+        SetStatus($"Zapisano „{title}” ({DateTime.Now:HH:mm:ss}).");
     }
 
     private void NewNoteButton_Click(object? sender, RoutedEventArgs e)
@@ -99,7 +117,7 @@ public partial class MainWindow : Window
         TitleTextBox.Text = string.Empty;
         ContentTextBox.Text = string.Empty;
         DeleteButton.IsEnabled = false;
-        StatusTextBlock.Text = "Nowa notatka — wpisz tytuł i treść.";
+        SetStatus("Nowa notatka — wpisz tytuł i treść.");
         TitleTextBox.Focus();
     }
 
@@ -119,7 +137,7 @@ public partial class MainWindow : Window
         ContentTextBox.Text = string.Empty;
         DeleteButton.IsEnabled = false;
         UpdateEmptyState();
-        StatusTextBlock.Text = $"Usunięto notatkę „{deletedTitle}”.";
+        SetStatus($"Usunięto notatkę „{deletedTitle}”.");
     }
 
     private void NotesListBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -129,7 +147,7 @@ public partial class MainWindow : Window
             TitleTextBox.Text = selectedNote.Title;
             ContentTextBox.Text = selectedNote.Content;
             DeleteButton.IsEnabled = true;
-            StatusTextBlock.Text = $"Wczytano notatkę z {selectedNote.FormattedDate}.";
+            SetStatus($"Wczytano notatkę z {selectedNote.FormattedDate}.");
         }
         else
         {

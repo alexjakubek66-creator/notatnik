@@ -12,7 +12,7 @@
         MinHeight="420"
         WindowStartupLocation="CenterScreen">
 
-    <Grid ColumnDefinitions="280,*" Margin="16" ColumnSpacing="16">
+    <Grid ColumnDefinitions="310,*" Margin="16" ColumnSpacing="16">
         <!-- Lewy panel: lista zapisanych notatek -->
         <Border Grid.Column="0"
                 BorderThickness="1"
@@ -28,7 +28,7 @@
                                VerticalAlignment="Center" />
                     <Button Grid.Column="1"
                             x:Name="NewNoteButton"
-                            Content="+ Nowa"
+                            Content="Nowa notatka"
                             Click="NewNoteButton_Click" />
                 </Grid>
 
@@ -60,7 +60,7 @@
 
                 <Button Grid.Row="2"
                         x:Name="DeleteButton"
-                        Content="Usuń wybraną notatkę"
+                        Content="Usuń"
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Center"
                         IsEnabled="False"
@@ -100,7 +100,7 @@
 
                 <Button Grid.Column="1"
                         x:Name="SaveButton"
-                        Content="Zapisz notatkę"
+                        Content="Zapisz"
                         Classes="accent"
                         Padding="18,8"
                         Click="SaveButton_Click" />
