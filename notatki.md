@@ -1,7 +1,7 @@
-## 2026-11-29 18:43 — notatka2
+## 2026-11-29 18:46 — pomysl
 
-notatka
+projekt
 
-## 2026-11-29 18:43 — notatka
+## 2026-11-29 18:46 — Zakupy
 
-notatka
+mleko chleb
