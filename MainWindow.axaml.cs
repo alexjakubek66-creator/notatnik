@@ -1,7 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
 using System.IO;
-using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using notatnik.Models;
@@ -31,8 +30,7 @@ public partial class MainWindow : Window
 
     private void LoadNotesFromFile()
     {
-        var loaded = _storageService.LoadNotes()
-            .OrderByDescending(note => note.UpdatedAt);
+        var loaded = _storageService.LoadNotes();
 
         _notes.Clear();
         foreach (var note in loaded)

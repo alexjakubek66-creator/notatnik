@@ -1,7 +1,6 @@
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using System.Text.Json.Serialization;
 
 namespace notatnik.Models;
 
@@ -37,8 +36,7 @@ public class Note : INotifyPropertyChanged
         }
     }
 
-    [JsonIgnore]
-    public string FormattedDate => UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm");
+    public string FormattedDate => UpdatedAt.ToString("yyyy-MM-dd HH:mm");
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
