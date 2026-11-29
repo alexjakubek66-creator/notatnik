@@ -96,7 +96,7 @@
                            x:Name="StatusTextBlock"
                            VerticalAlignment="Center"
                            Opacity="0.75"
-                           TextTrimming="CharacterEllipsis" />
+                           TextWrapping="Wrap" />
 
                 <Button Grid.Column="1"
                         x:Name="SaveButton"
