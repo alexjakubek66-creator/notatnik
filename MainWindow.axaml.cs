@@ -106,9 +106,16 @@ public partial class MainWindow : Window
             NotesListBox.SelectedItem = newNote;
         }
 
-        _storageService.SaveNotes(_notes);
-        UpdateEmptyState();
-        SetStatus($"Zapisano „{title}” ({DateTime.Now:HH:mm:ss}).");
+        try
+{
+    _storageService.SaveNotes(_notes);
+    UpdateEmptyState();
+    SetStatus($"Zapisano „{title}” ({DateTime.Now:HH:mm:ss}).");
+}
+catch (Exception ex)
+{
+    SetStatus($"Nie udało się zapisać: {ex.Message}", isError: true);
+}
     }
 
     private void NewNoteButton_Click(object? sender, RoutedEventArgs e)
